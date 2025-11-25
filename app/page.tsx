@@ -20,7 +20,7 @@ export default function Home() {
             href="/create"
             className="bg-white/10 backdrop-blur-sm rounded-lg p-6 hover:bg-white/20 transition-colors"
           >
-            <h2 className="text-2xl font-semibold mb-2">Crear Cartas</h2>
+            <h2 className="text-2xl font-semibold mb-2">Agregar Cartas</h2>
             <p>Diseña tus propias cartas personalizadas con validación completa.</p>
           </Link>
           <Link

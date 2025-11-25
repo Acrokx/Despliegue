@@ -14,7 +14,7 @@ export default function Card({ card, onClick }: CardProps) {
     >
       <div className="relative w-full h-64 mb-4">
         <Image
-          src={card.card_images[0]?.image_url || '/placeholder.png'}
+          src={card.card_images[0]?.image_url || (card as any).image || '/placeholder.png'}
           alt={card.name}
           fill
           className="object-contain rounded"

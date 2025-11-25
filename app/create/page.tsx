@@ -15,18 +15,18 @@ export default function CreateCardPage() {
       type: 'Monster',
       humanReadableCardType: 'Monster',
       frameType: 'normal',
-      card_images: [{ image_url: '/placeholder.png' }],
+      card_images: [{ image_url: data.image || '/placeholder.png' }],
       card_prices: [{}],
     };
     customCards.push(newCard);
     localStorage.setItem('customCards', JSON.stringify(customCards));
-    alert('Carta creada exitosamente');
+    alert('Carta agregada exitosamente');
     router.push('/cards');
   };
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-center mb-8">Crear Nueva Carta</h1>
+      <h1 className="text-3xl font-bold text-center mb-8">Agregar Nueva Carta</h1>
       <div className="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
         <CardForm onSubmit={handleSubmit} />
       </div>

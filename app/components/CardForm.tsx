@@ -3,6 +3,7 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useState } from 'react';
 
 const cardSchema = z.object({
   name: z.string().min(1, 'El nombre es requerido').max(100, 'Máximo 100 caracteres'),
@@ -12,6 +13,7 @@ const cardSchema = z.object({
   level: z.number().min(1).max(12).optional(),
   race: z.string().min(1, 'La raza es requerida'),
   attribute: z.enum(['LIGHT', 'DARK', 'WATER', 'FIRE', 'EARTH', 'WIND', 'DIVINE']).optional(),
+  image: z.string().optional(),
 });
 
 type CardFormData = z.infer<typeof cardSchema>;
@@ -22,14 +24,30 @@ interface CardFormProps {
 }
 
 export default function CardForm({ onSubmit, initialData }: CardFormProps) {
+  const [imagePreview, setImagePreview] = useState<string | null>(initialData?.image || null);
+
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<CardFormData>({
     resolver: zodResolver(cardSchema),
     defaultValues: initialData,
   });
+
+  const handleImageChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const result = e.target?.result as string;
+        setImagePreview(result);
+        setValue('image', result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -113,11 +131,31 @@ export default function CardForm({ onSubmit, initialData }: CardFormProps) {
         {errors.attribute && <p className="mt-1 text-sm text-red-600">{errors.attribute.message}</p>}
       </div>
 
+      <div>
+        <label className="block text-sm font-medium text-gray-700">Imagen de la Carta</label>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={handleImageChange}
+          className="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100"
+        />
+        {imagePreview && (
+          <div className="mt-4">
+            <p className="text-sm text-gray-600 mb-2">Vista previa:</p>
+            <img
+              src={imagePreview}
+              alt="Vista previa"
+              className="max-w-full h-48 object-contain border rounded"
+            />
+          </div>
+        )}
+      </div>
+
       <button
         type="submit"
         className="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
       >
-        {initialData ? 'Actualizar Carta' : 'Crear Carta'}
+        {initialData ? 'Actualizar Carta' : 'Agregar Carta'}
       </button>
     </form>
   );

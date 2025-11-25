@@ -16,7 +16,12 @@ export default function DeckBuilderPage() {
         const response = await axios.get<ApiResponse>(
           `${process.env.NEXT_PUBLIC_YUGIOH_API_URL}/cardinfo.php?num=50&offset=0`
         );
-        setCards(response.data.data);
+        const apiCards = response.data.data;
+
+        // Agregar cartas personalizadas del localStorage
+        const customCards = JSON.parse(localStorage.getItem('customCards') || '[]');
+
+        setCards([...apiCards, ...customCards]);
       } catch (err) {
         console.error(err);
       } finally {
