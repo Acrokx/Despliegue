@@ -7,7 +7,8 @@ Una aplicación web completa para gestionar cartas de Yu-Gi-Oh!, construida con 
 - **Exploración de Cartas**: Navega por miles de cartas de Yu-Gi-Oh! con detalles completos
 - **Agregar Cartas Personalizadas**: Diseña tus propias cartas con validación completa usando React Hook Form y Zod, incluyendo subida de imágenes desde tu computador
 - **Constructor de Decks**: Construye y gestiona decks de hasta 60 cartas
-- **Interfaz Responsiva**: Diseño moderno y adaptable a dispositivos móviles
+- **Interfaz Responsiva**: Diseño moderno y adaptable a dispositivos móviles con estilo anime vibrante
+- **Navegación Global**: Barra de navegación fija con botón de regreso al inicio en todas las páginas
 - **API Integration**: Integración con la API oficial de Yu-Gi-Oh! (YGOPRODeck)
 
 ## Tecnologías Utilizadas
