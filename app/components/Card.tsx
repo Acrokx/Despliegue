@@ -4,14 +4,28 @@ import { Card as CardType } from '../../types/card';
 interface CardProps {
   card: CardType;
   onClick?: () => void;
+  onDelete?: () => void;
+  showDelete?: boolean;
 }
 
-export default function Card({ card, onClick }: CardProps) {
+export default function Card({ card, onClick, onDelete, showDelete }: CardProps) {
   return (
     <div
-      className="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow cursor-pointer"
+      className="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow cursor-pointer relative"
       onClick={onClick}
     >
+      {showDelete && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete?.();
+          }}
+          className="absolute top-2 right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-600 transition-colors z-10"
+          title="Eliminar carta"
+        >
+          ×
+        </button>
+      )}
       <div className="relative w-full h-64 mb-4">
         <Image
           src={card.card_images[0]?.image_url || (card as any).image || '/placeholder.png'}

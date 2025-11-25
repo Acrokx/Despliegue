@@ -6,7 +6,8 @@ Una aplicación web completa para gestionar cartas de Yu-Gi-Oh!, construida con 
 
 - **Exploración de Cartas**: Navega por miles de cartas de Yu-Gi-Oh! con detalles completos
 - **Agregar Cartas Personalizadas**: Diseña tus propias cartas con validación completa usando React Hook Form y Zod, incluyendo subida de imágenes desde tu computador
-- **Constructor de Decks**: Construye y gestiona decks de hasta 60 cartas
+- **Eliminar Cartas Personalizadas**: Opción para eliminar cartas creadas por el usuario
+- **Constructor de Decks Avanzado**: Construye y gestiona decks de hasta 60 cartas con límite de 3 copias por carta, estadísticas en tiempo real y función de vaciar deck
 - **Interfaz Responsiva**: Diseño moderno y adaptable a dispositivos móviles con estilo anime vibrante
 - **Navegación Global**: Barra de navegación fija con botón de regreso al inicio en todas las páginas
 - **API Integration**: Integración con la API oficial de Yu-Gi-Oh! (YGOPRODeck)
@@ -59,8 +60,10 @@ npm run dev
 - Las cartas se guardan localmente en el navegador
 
 ### Construir Decks
-- Accede a `/deck` para el constructor de decks
-- Agrega cartas desde la lista disponible a tu deck
+- Accede a `/deck` para el constructor de decks avanzado
+- Agrega cartas desde la lista disponible (máximo 3 copias por carta)
+- Visualiza estadísticas en tiempo real (total cartas, cartas únicas, espacios libres)
+- Elimina cartas individuales o vacía todo el deck
 - Gestiona hasta 60 cartas por deck
 
 ## Estructura del Proyecto
