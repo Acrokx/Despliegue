@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yu-Gi-Oh! Card Manager
 
-## Getting Started
+Una aplicación web completa para gestionar cartas de Yu-Gi-Oh!, construida con Next.js, TypeScript y Tailwind CSS. Permite explorar la base de datos de cartas, crear cartas personalizadas con validación de formularios y construir decks personalizados.
 
-First, run the development server:
+## Características
 
+- **Exploración de Cartas**: Navega por miles de cartas de Yu-Gi-Oh! con detalles completos
+- **Creación de Cartas Personalizadas**: Diseña tus propias cartas con validación completa usando React Hook Form y Zod
+- **Constructor de Decks**: Construye y gestiona decks de hasta 60 cartas
+- **Interfaz Responsiva**: Diseño moderno y adaptable a dispositivos móviles
+- **API Integration**: Integración con la API oficial de Yu-Gi-Oh! (YGOPRODeck)
+
+## Tecnologías Utilizadas
+
+- **Framework**: Next.js 16 con App Router
+- **Lenguaje**: TypeScript
+- **Estilos**: Tailwind CSS
+- **Validación**: React Hook Form + Zod
+- **HTTP Client**: Axios
+- **API**: YGOPRODeck API
+
+## Instalación y Configuración
+
+1. Clona el repositorio:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <url-del-repositorio>
+cd cartas
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Instala las dependencias:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Configura las variables de entorno:
+Crea un archivo `.env.local` en la raíz del proyecto:
+```env
+NEXT_PUBLIC_YUGIOH_API_URL=https://db.ygoprodeck.com/api/v7
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Ejecuta el servidor de desarrollo:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Abre [http://localhost:3000](http://localhost:3000) en tu navegador.
 
-To learn more about Next.js, take a look at the following resources:
+## Uso
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Explorar Cartas
+- Ve a la página `/cards` para ver una lista de cartas disponibles
+- Haz clic en cualquier carta para ver detalles completos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Crear Cartas Personalizadas
+- Navega a `/create` para acceder al formulario de creación
+- Completa los campos requeridos con validación en tiempo real
+- Las cartas se guardan localmente en el navegador
 
-## Deploy on Vercel
+### Construir Decks
+- Accede a `/deck` para el constructor de decks
+- Agrega cartas desde la lista disponible a tu deck
+- Gestiona hasta 60 cartas por deck
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Estructura del Proyecto
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+├── components/          # Componentes reutilizables
+│   ├── Card.tsx        # Componente para mostrar cartas
+│   └── CardForm.tsx    # Formulario con validación
+├── cards/              # Páginas de cartas
+│   ├── page.tsx        # Lista de cartas
+│   └── [id]/           # Detalle de carta específica
+├── create/             # Página de creación de cartas
+├── deck/               # Constructor de decks
+├── layout.tsx          # Layout principal
+└── page.tsx            # Página de inicio
+
+types/
+└── card.ts             # Tipos TypeScript para cartas
+```
+
+## Despliegue
+
+### En Vercel
+
+1. Sube el código a un repositorio de GitHub
+2. Conecta el repositorio a Vercel
+3. Configura las variables de entorno en Vercel
+4. Despliega automáticamente
+
+### Construcción Local
+
+```bash
+npm run build
+npm start
+```
+
+## API Reference
+
+La aplicación utiliza la API de YGOPRODeck:
+- Base URL: `https://db.ygoprodeck.com/api/v7`
+- Endpoint principal: `/cardinfo.php`
+
+## Contribución
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Commit tus cambios (`git commit -am 'Agrega nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Abre un Pull Request
+
+## Licencia
+
+Este proyecto está bajo la Licencia MIT.
+
+## Autor
+
+Proyecto desarrollado como parte de un curso de desarrollo web full-stack.
