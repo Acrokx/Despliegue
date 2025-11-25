@@ -89,10 +89,16 @@ types/
 
 ### En Vercel
 
-1. Sube el código a un repositorio de GitHub
-2. Conecta el repositorio a Vercel
-3. Configura las variables de entorno en Vercel
-4. Despliega automáticamente
+1. Ve a [Vercel](https://vercel.com) y conecta tu cuenta de GitHub
+2. Importa el repositorio: `https://github.com/Acrokx/Despliegue`
+3. Configura las variables de entorno en Vercel:
+   ```
+   NEXT_PUBLIC_YUGIOH_API_URL=https://db.ygoprodeck.com/api/v7
+   ```
+4. Despliega automáticamente con un clic
+5. ¡Tu aplicación estará live en segundos!
+
+**URL de Producción**: Una vez desplegado, Vercel te dará una URL como `https://despliegue.vercel.app`
 
 ### Construcción Local
 
